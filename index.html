@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Yuvi SMM Panel — NEW Light UI / Scheme (Stats & Brands sections removed) -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#F6F7FB" />
+  <meta name="description" content="Yuvi SMM Panel — Social media marketing services for Instagram, YouTube, Facebook & more. Clean, modern panel with fast delivery and 24/7 support." />
+  <title>Yuvi SMM Panel — Social Media Marketing Services</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily:{
+            display:["Poppins","ui-sans-serif","system-ui","sans-serif"],
+            body:["Inter","ui-sans-serif","system-ui","sans-serif"]
+          },
+          colors:{
+            canvas:"#F6F7FB",
+            card:"#ffffff",
+            ink:"#0b1220",
+            stone:"#5f6774",
+            line:"#E6E8EF",
+            sky:"#38bdf8",
+            indigo:"#6366f1",
+            violet:"#a855f7",
+            mint:"#22d3ee",
+            coal:"#0f172a"
+          },
+          boxShadow:{
+            soft:"0 10px 30px rgba(2,6,23,.08)",
+            deep:"0 20px 60px rgba(2,6,23,.12)"
+          },
+          backgroundImage:{
+            heroSoft:
+              "radial-gradient(1200px 600px at 10% 10%, rgba(99,102,241,.12), transparent 60%)," +
+              "radial-gradient(1000px 600px at 90% 0%, rgba(56,189,248,.12), transparent 60%)",
+            grain:"url('https://images.unsplash.com/photo-1543966888-7c1dc482a810?q=80&w=1800&auto=format&fit=crop')"
+          },
+          keyframes:{
+            fadeUp:{ "0%":{opacity:0,transform:"translateY(16px)"}, "100%":{opacity:1,transform:"translateY(0)"} },
+            floaty:{ "0%,100%":{transform:"translateY(0)"}, "50%":{transform:"translateY(-8px)"} },
+            shimmer:{ "0%":{backgroundPosition:"200% 0"}, "100%":{backgroundPosition:"-200% 0"} }
+          },
+          animation:{
+            fadeUp:"fadeUp .7s ease forwards",
+            floaty:"floaty 6s ease-in-out infinite",
+            shimmer:"shimmer 2.4s linear infinite"
+          },
+          borderRadius:{ card:"1.25rem" }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Helpers -->
+  <style>
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.in{opacity:1;transform:translateY(0)}
+    .btn-shimmer{background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));background-size:200% 100%}
+    .gradient-border{position:relative}
+    .gradient-border:before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+    .tilt{transition:transform .35s ease}
+    .tilt:hover{transform:translateY(-3px) rotate3d(.2,-.4,0,2deg)}
+  </style>
+</head>
+
+<body class="bg-canvas text-ink font-body antialiased selection:bg-indigo/10 selection:text-ink">
+  <!-- Reusable SVG LOGO (tuned for light UI) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <defs>
+      <linearGradient id="yuviGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#22d3ee"/>
+        <stop offset="50%" stop-color="#6366f1"/>
+        <stop offset="100%" stop-color="#a855f7"/>
+      </linearGradient>
+      <filter id="yuviGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.4" result="g1"/>
+        <feMerge><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <symbol id="yuviLogo" viewBox="0 0 220 60">
+      <!-- Y Monogram + nodes -->
+      <g filter="url(#yuviGlow)" stroke="url(#yuviGrad)" stroke-width="6" stroke-linecap="round" fill="none">
+        <path d="M30 10 L15 30" />
+        <path d="M30 10 L45 30" />
+        <path d="M30 10 L30 50" />
+      </g>
+      <circle cx="15" cy="30" r="4" fill="url(#yuviGrad)"/>
+      <circle cx="45" cy="30" r="4" fill="url(#yuviGrad)"/>
+      <circle cx="30" cy="50" r="4" fill="url(#yuviGrad)"/>
+      <!-- Wordmark (dark for light theme) -->
+      <text x="70" y="30" dominant-baseline="middle"
+            font-family="Poppins, Inter, system-ui, sans-serif"
+            font-weight="700" font-size="26" fill="#0b1220" letter-spacing=".5">YUVI</text>
+      <text x="70" y="46"
+            font-family="Inter, system-ui, sans-serif"
+            font-weight="600" font-size="12" fill="#5f6774" letter-spacing="2">SMM PANEL</text>
+    </symbol>
+  </svg>
+
+  <!-- Top notice -->
+  <div class="w-full bg-white text-stone border-b border-line text-[12px]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-center gap-3">
+      <span>Fast delivery</span><span class="hidden sm:inline">•</span>
+      <span>Secure checkout</span><span class="hidden sm:inline">•</span>
+      <span>24/7 support</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-20 flex items-center gap-4">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3 group" aria-label="Yuvi SMM Panel">
+          <svg class="h-12 w-auto"><use href="#yuviLogo"></use></svg>
+          <span class="sr-only">Yuvi SMM Panel</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-7 text-sm ml-auto text-stone">
+          <a href="#services" class="hover:text-ink">Services</a>
+          <a href="#catalog" class="hover:text-ink">Catalog</a>
+          <a href="#pricing" class="hover:text-ink">Pricing</a>
+          <a href="#why" class="hover:text-ink">Why us</a>
+          <a href="#contact" class="hover:text-ink">Contact</a>
+        </nav>
+
+        <!-- CTA -->
+        <a href="#contact" class="hidden md:inline-flex relative items-center gap-2 rounded-full bg-gradient-to-r from-sky to-violet px-5 py-3 text-white shadow-soft hover:shadow-deep transition">
+          Get Quote
+          <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+        </a>
+
+        <!-- Mobile -->
+        <button id="menuBtn" class="ml-auto md:hidden p-2 rounded-full border border-line hover:bg-white" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-white">
+      <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 gap-3 text-sm">
+        <a href="#services" class="py-2">Services</a>
+        <a href="#catalog" class="py-2">Catalog</a>
+        <a href="#pricing" class="py-2">Pricing</a>
+        <a href="#why" class="py-2">Why us</a>
+        <a href="#contact" class="py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (fresh light UI, with Quick Order) -->
+  <section class="relative overflow-hidden bg-heroSoft">
+    <div class="absolute inset-0 pointer-events-none opacity-[.06]" style="background-image:linear-gradient(#fff,#fff),var(--bg);"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Copy -->
+        <div class="lg:col-span-6 reveal">
+          <h1 class="font-display text-4xl sm:text-6xl leading-tight">
+            Grow your <span class="bg-gradient-to-r from-sky to-violet bg-clip-text text-transparent">social proof</span> with speed & safety.
+          </h1>
+          <p class="mt-4 text-stone max-w-xl">
+            Yuvi SMM Panel delivers followers, likes, views, watch-time & more for Instagram, YouTube and Facebook —
+            transparent pricing, fast starts and human support.
+          </p>
+
+
+          <div class="mt-4 flex items-center gap-3 text-xs text-stone">
+            <span class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1">✔ No password</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1">✔ Instant start*</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1">✔ Refund on non-start</span>
+          </div>
+        </div>
+
+        <!-- Visual -->
+        <div class="lg:col-span-6 reveal">
+          <div class="gradient-border rounded-[1.6rem] p-[1px] shadow-deep">
+            <div class="rounded-[1.5rem] overflow-hidden bg-card">
+              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop"
+                   alt="Creative dashboard" class="w-full aspect-[4/3] object-cover"/>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-3 gap-3 text-sm">
+            <div class="rounded-xl border border-line bg-white p-3 text-center">Followers</div>
+            <div class="rounded-xl border border-line bg-white p-3 text-center">Likes</div>
+            <div class="rounded-xl border border-line bg-white p-3 text-center">Views</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="services" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl sm:text-4xl">Built for creators & brands</h2>
+        <p class="mt-3 text-stone">Instant orders, clear dashboards, and real human support.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal tilt rounded-card border border-line bg-card p-6 shadow-soft">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-sky to-violet grid place-items-center text-white">⚡</div>
+          <h3 class="mt-4 font-display text-xl">Fast delivery</h3>
+          <p class="mt-2 text-sm text-stone">Most services start within minutes with live status logs.</p>
+        </div>
+        <div class="reveal tilt rounded-card border border-line bg-card p-6 shadow-soft">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-violet to-sky grid place-items-center text-white">🛡️</div>
+          <h3 class="mt-4 font-display text-xl">Safe & secure</h3>
+          <p class="mt-2 text-sm text-stone">No passwords needed. Encrypted checkout & clear refunds.</p>
+        </div>
+        <div class="reveal tilt rounded-card border border-line bg-card p-6 shadow-soft">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo to-sky grid place-items-center text-white">🤝</div>
+          <h3 class="mt-4 font-display text-xl">Human support</h3>
+          <p class="mt-2 text-sm text-stone">WhatsApp & email support from Prayagraj, India — 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalog" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <h2 class="font-display text-3xl sm:text-4xl">Popular services</h2>
+          <p class="mt-2 text-stone">Instagram • YouTube • Facebook (custom on request)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-filter="all" class="chip rounded-full border border-line bg-white px-4 py-2 text-sm hover:bg-canvas">All</button>
+          <button data-filter="ig" class="chip rounded-full border border-line bg-white px-4 py-2 text-sm hover:bg-canvas">Instagram</button>
+          <button data-filter="yt" class="chip rounded-full border border-line bg-white px-4 py-2 text-sm hover:bg-canvas">YouTube</button>
+          <button data-filter="fb" class="chip rounded-full border border-line bg-white px-4 py-2 text-sm hover:bg-canvas">Facebook</button>
+        </div>
+      </div>
+
+      <div id="grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="card group rounded-card overflow-hidden border border-line bg-card shadow-soft reveal" data-cat="ig">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1400&auto=format&fit=crop" alt="Instagram growth" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          <div class="p-5"><h3 class="font-display text-lg">Instagram Followers (HQ)</h3><p class="mt-1 text-sm text-stone">Stable, drip-feed, refill available.</p></div>
+        </article>
+        <article class="card group rounded-card overflow-hidden border border-line bg-card shadow-soft reveal" data-cat="ig">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1400&auto=format&fit=crop" alt="IG likes" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          <div class="p-5"><h3 class="font-display text-lg">Instagram Likes / Saves</h3><p class="mt-1 text-sm text-stone">Boost engagement on posts & reels.</p></div>
+        </article>
+        <article class="card group rounded-card overflow-hidden border border-line bg-card shadow-soft reveal" data-cat="yt">
+          <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?q=80&w=1400&auto=format&fit=crop" alt="YouTube" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          <div class="p-5"><h3 class="font-display text-lg">YouTube Views / Watch-time</h3><p class="mt-1 text-sm text-stone">Monetization-friendly packages.</p></div>
+        </article>
+        <article class="card group rounded-card overflow-hidden border border-line bg-card shadow-soft reveal" data-cat="yt">
+          <img src="peep.png" alt="YouTube subs" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          <div class="p-5"><h3 class="font-display text-lg">YouTube Subscribers (Mixed)</h3><p class="mt-1 text-sm text-stone">Gradual delivery, refill period.</p></div>
+        </article>
+        <article class="card group rounded-card overflow-hidden border border-line bg-card shadow-soft reveal" data-cat="fb">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop" alt="Facebook" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          <div class="p-5"><h3 class="font-display text-lg">Facebook Page Likes / Post Boost</h3><p class="mt-1 text-sm text-stone">Page growth & post reach.</p></div>
+        </article>
+        <article class="card group rounded-card overflow-hidden border border-line bg-card shadow-soft reveal" data-cat="fb">
+          <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1400&auto=format&fit=crop" alt="Video views" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          <div class="p-5"><h3 class="font-display text-lg">Facebook/IG Video Views</h3><p class="mt-1 text-sm text-stone">Fast delivery with retention options.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl sm:text-4xl">Simple & transparent pricing</h2>
+        <p class="mt-3 text-stone">Bulk & reseller discounts available.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal rounded-card border border-line bg-card p-6 shadow-soft hover:shadow-deep transition">
+          <p class="text-xs text-stone">Starter</p>
+          <h3 class="mt-2 font-display text-3xl">₹699</h3>
+          <p class="text-sm text-stone">Great for trials & small pushes</p>
+          <ul class="mt-4 space-y-2 text-sm text-ink/80">
+            <li>• IG Likes (1k) or Views (5k)</li>
+            <li>• YT Views (2k) basic</li>
+            <li>• Email support</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-flex rounded-full bg-gradient-to-r from-sky to-violet px-5 py-3 text-white">Choose Starter</a>
+        </div>
+        <div class="reveal rounded-card border border-line bg-white p-6 shadow-deep">
+          <p class="text-xs text-stone">Growth</p>
+          <h3 class="mt-2 font-display text-3xl">₹2,499</h3>
+          <p class="text-sm text-stone">Best for SMBs & creators</p>
+          <ul class="mt-4 space-y-2 text-sm text-ink/80">
+            <li>• IG Followers (2k) + Likes (3k)</li>
+            <li>• YT Watch-time (500–1k min)</li>
+            <li>• Priority & refill*</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-flex rounded-full bg-gradient-to-r from-sky to-violet px-5 py-3 text-white">Choose Growth</a>
+        </div>
+        <div class="reveal rounded-card border border-line bg-card p-6 shadow-soft hover:shadow-deep transition">
+          <p class="text-xs text-stone">Pro / Reseller</p>
+          <h3 class="mt-2 font-display text-3xl">Custom</h3>
+          <p class="text-sm text-stone">High volume & API access</p>
+          <ul class="mt-4 space-y-2 text-sm text-ink/80">
+            <li>• Bulk pricing</li>
+            <li>• Dedicated manager</li>
+            <li>• Custom SLAs</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-flex rounded-full border border-line bg-white px-5 py-3 hover:bg-canvas">Talk to sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="reveal">
+          <img src="people.jpg" alt="Support"
+               class="rounded-3xl shadow-soft border border-line w-full aspect-[4/3] object-cover">
+        </div>
+        <div class="reveal">
+          <h3 class="font-display text-3xl">Why choose Yuvi</h3>
+          <ul class="mt-4 space-y-3 text-ink/85">
+            <li class="flex gap-3"><span class="text-sky">✔</span> Real-time order tracking & WhatsApp updates</li>
+            <li class="flex gap-3"><span class="text-sky">✔</span> Stable quality with refill options</li>
+            <li class="flex gap-3"><span class="text-sky">✔</span> Transparent pricing — no hidden fees</li>
+            <li class="flex gap-3"><span class="text-sky">✔</span> Friendly human support from Prayagraj, India</li>
+          </ul>
+          <div class="mt-6 flex gap-3">
+            <a href="#pricing" class="rounded-full bg-gradient-to-r from-sky to-violet px-6 py-3 text-white">Get started</a>
+            <a href="#contact" class="rounded-full border border-line bg-white px-6 py-3 hover:bg-canvas">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="relative border-y border-line bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl sm:text-4xl">Loved by creators & brands</h2>
+        <p class="mt-2 text-stone">Real words from people who scaled with us.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="reveal rounded-card border border-line bg-card p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" class="h-10 w-10 rounded-full object-cover" alt="Client"/>
+            <div><p class="text-sm font-semibold">Riya · Fashion Creator</p><p class="text-xs text-stone">@riya.styles</p></div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-stone">“The watch-time pack helped me unlock monetization. Support replies in minutes!”</blockquote>
+        </figure>
+
+        <figure class="reveal rounded-card border border-line bg-card p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop" class="h-10 w-10 rounded-full object-cover" alt="Client"/>
+            <div><p class="text-sm font-semibold">Samar · D2C Founder</p><p class="text-xs text-stone">Mumbai</p></div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-stone">“Clear pricing and fast starts. We order weekly for campaigns.”</blockquote>
+        </figure>
+
+        <figure class="reveal rounded-card border border-line bg-card p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1530268729831-4b0b9e170218?q=80&w=400&auto=format&fit=crop" class="h-10 w-10 rounded-full object-cover" alt="Client"/>
+            <div><p class="text-sm font-semibold">Heena · Boutique Owner</p><p class="text-xs text-stone">Indore</p></div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-stone">“IG reach jumped in a week. Loved the drip-feed option for followers.”</blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl sm:text-4xl">FAQs</h2>
+      </div>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <details class="reveal rounded-card border border-line bg-card p-5 shadow-soft open:shadow-deep transition">
+          <summary class="cursor-pointer font-medium">How do I place an order?</summary>
+          <p class="mt-2 text-sm text-stone">Share your post/profile/video link, choose a package, and confirm payment. We start automatically.</p>
+        </details>
+        <details class="reveal rounded-card border border-line bg-card p-5 shadow-soft">
+          <summary class="cursor-pointer font-medium">Is it safe? Do you need my password?</summary>
+          <p class="mt-2 text-sm text-stone">Totally safe — we only need the public URL. Never share your password.</p>
+        </details>
+        <details class="reveal rounded-card border border-line bg-card p-5 shadow-soft">
+          <summary class="cursor-pointer font-medium">How long does delivery take?</summary>
+          <p class="mt-2 text-sm text-stone">Most services start within minutes; larger orders can take hours to days.</p>
+        </details>
+        <details class="reveal rounded-card border border-line bg-card p-5 shadow-soft">
+          <summary class="cursor-pointer font-medium">What if my order doesn’t start?</summary>
+          <p class="mt-2 text-sm text-stone">You’ll get a re-route or a full refund according to our policy.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Cards -->
+        <aside class="space-y-4 order-1 lg:order-none">
+          <a href="mailto:tusharyuvraj13@gmail.com" class="flex items-start gap-3 rounded-2xl border border-line bg-card p-4 hover:bg-canvas transition">
+            <span class="p-2 rounded-full bg-white border border-line">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            </span>
+            <div><p class="font-semibold">Email</p><p class="text-sm text-stone">tusharyuvraj13@gmail.com</p></div>
+          </a>
+          <a href="https://wa.me/918858844034" target="_blank" rel="noopener" class="flex items-start gap-3 rounded-2xl border border-line bg-card p-4 hover:bg-canvas transition">
+            <span class="p-2 rounded-full bg-white border border-line">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.938 13.094L3 21l4.969-1.062A9 9 0 1 0 12 3Z"/></svg>
+            </span>
+            <div><p class="font-semibold">WhatsApp</p><p class="text-sm text-stone">+91 88588 44034</p></div>
+          </a>
+          <div class="rounded-2xl overflow-hidden border border-line bg-card shadow-soft">
+            <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?q=80&w=1500&auto=format&fit=crop" alt="Support desk" class="w-full aspect-[4/3] object-cover"/>
+          </div>
+        </aside>
+
+        <!-- Form -->
+        <div class="lg:col-span-2 order-2 lg:order-none">
+          <div class="rounded-2xl border border-line bg-card p-6 sm:p-8 shadow-soft">
+            <h4 class="font-display text-2xl">Get a custom quote</h4>
+            <p class="mt-2 text-stone">Share your goals — we’ll respond within a day.</p>
+            <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="text-xs text-stone" for="name">Name</label><input id="name" type="text" placeholder="Your name" class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sky/40"/></div>
+              <div><label class="text-xs text-stone" for="phone">Phone</label><input id="phone" type="tel" placeholder="+91" class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sky/40"/></div>
+              <div class="md:col-span-2"><label class="text-xs text-stone" for="email2">Email</label><input id="email2" type="email" placeholder="you@example.com" class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sky/40"/></div>
+              <div><label class="text-xs text-stone" for="service">Service</label><select id="service" class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sky/40"><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Bulk/Reseller</option></select></div>
+              <div><label class="text-xs text-stone" for="budget">Budget</label><input id="budget" type="text" placeholder="₹ —" class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sky/40"/></div>
+              <div class="md:col-span-2"><label class="text-xs text-stone" for="message">Brief</label><textarea id="message" placeholder="Goals, links, timeline…" class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 min-h-[140px] focus:outline-none focus:ring-2 focus:ring-sky/40"></textarea></div>
+              <div class="md:col-span-2 flex items-center justify-between gap-3"><p class="text-xs text-stone">By submitting, you agree to be contacted by Yuvi SMM Panel.</p><button type="submit" class="relative rounded-full bg-gradient-to-r from-sky to-violet px-6 py-3 text-white hover:shadow-deep transition">Send enquiry <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative border-t border-line bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div>
+          <a href="#" class="inline-flex items-center gap-3">
+            <svg class="h-10 w-auto"><use href="#yuviLogo"></use></svg>
+            <span class="font-display text-xl"></span>
+          </a>
+          <p class="mt-3 text-sm text-stone">Premium SMM services for Instagram, YouTube & Facebook. From Prayagraj, India.</p>
+          <div class="mt-4 flex items-center gap-3 text-sm">
+            <a href="#catalog" class="rounded-full border border-line px-3 py-2 hover:bg-canvas">Catalog</a>
+            <a href="#pricing" class="rounded-full border border-line px-3 py-2 hover:bg-canvas">Pricing</a>
+            <a href="#contact" class="rounded-full border border-line px-3 py-2 hover:bg-canvas">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-semibold">Company</h4>
+          <ul class="mt-3 space-y-2 text-sm text-ink/80">
+            <li>Owner: Yuvraj Kumar</li>
+            <li>Email: <a href="mailto:tusharyuvraj13@gmail.com" class="underline">tusharyuvraj13@gmail.com</a></li>
+            <li>WhatsApp: <a href="https://wa.me/918858844034" class="underline" target="_blank" rel="noopener">+91 88588 44034</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Policies</h4>
+          <ul class="mt-3 space-y-2 text-sm text-ink/70">
+            <li>Refunds for non-start*</li>
+            <li>No password required ever</li>
+            <li>Delivery windows vary by service</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Newsletter</h4>
+          <form class="mt-3 flex items-center gap-3">
+            <label for="email3" class="sr-only">Email</label>
+            <input id="email3" type="email" placeholder="you@example.com" class="w-full rounded-full border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sky/40" />
+            <button class="relative rounded-full bg-gradient-to-r from-sky to-violet px-4 py-3 text-white hover:shadow-deep transition">Join <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone">
+        <p>© <span id="year"></span> Yuvi SMM Panel. All rights reserved.</p>
+        <p>Designed by <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" class="underline decoration-ink/30 underline-offset-4 hover:text-ink">Talentronaut Technologies</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Talentronaut icon (centered image) -->
+  <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" title="Talentronaut"
+     class="fixed bottom-6 right-6 z-[60] h-14 w-14 rounded-full border border-line
+            bg-white backdrop-blur shadow-soft hover:shadow-deep transition
+            grid place-items-center p-2 animate-floaty">
+    <img src="logo.png" alt="Talentronaut" class="w-full h-full object-contain"/>
+    <span class="sr-only">Open Talentronaut website</span>
+  </a>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top"
+          class="fixed bottom-24 right-6 z-40 h-11 w-11 rounded-full border border-line bg-white backdrop-blur shadow-soft hover:shadow-deep transition flex items-center justify-center hidden">↑</button>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Filter chips
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('#grid .card');
+    function applyFilter(type){
+      cards.forEach(c=>{
+        const cat = c.getAttribute('data-cat') || '';
+        c.classList.toggle('hidden', !(type==='all' || cat.includes(type)));
+      });
+    }
+    chips.forEach(ch=>ch.addEventListener('click',()=>applyFilter(ch.dataset.filter)));
+    applyFilter('all');
+
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{ if(window.scrollY>600) backToTop.classList.remove('hidden'); else backToTop.classList.add('hidden'); });
+    backToTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
